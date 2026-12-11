@@ -10,10 +10,10 @@
 import { $, h, playIcon, toast } from './dom.js';
 import { khz, chLabel, bitsLabel, fmtDur } from './format.js';
 import { play } from './audio.js';
-import { decodeFile, importFiles } from './files.js';
+import { decodeFile, importFiles, MEDIA_EXT } from './files.js';
 import { kvGet, kvSet } from './store.js';
 
-const AUDIO_EXT = /\.(wav|wave|aif|aiff|aifc|mp3|ogg|oga|opus|flac|m4a|aac|webm)$/i;
+const AUDIO_EXT = MEDIA_EXT;
 const MAX_ROWS = 2000;
 const canPin = typeof window !== 'undefined' && 'showDirectoryPicker' in window;
 

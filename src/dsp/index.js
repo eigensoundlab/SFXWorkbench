@@ -24,3 +24,4 @@ export { synth } from './examples.js';
 export * from '../io/wav.js';
 export * from '../io/wavmeta.js';
 export * from '../io/zip.js';
+export * from '../io/probe.js';

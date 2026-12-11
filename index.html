@@ -47,7 +47,7 @@
       </div>
       <div class="lib-actions">
         <label class="btn primary file-btn" for="file-in">Import</label>
-        <input id="file-in" type="file" accept="audio/*,.wav,.wave,.aif,.aiff,.aifc,.flac" multiple hidden>
+        <input id="file-in" type="file" accept="audio/*,video/*,.wav,.wave,.aif,.aiff,.aifc,.flac,.mp4,.m4v,.mov,.webm,.mkv" multiple hidden>
         <button class="btn" id="rec-open" type="button">● Record</button>
         <select id="gen-sel" aria-label="Add a basic sound">
           <option value="">Basics…</option>
@@ -73,7 +73,7 @@
         <p id="rec-msg" class="hint" role="status"></p>
       </div>
 
-      <p class="hint">Drop WAV, AIFF, FLAC, MP3 or OGG files anywhere on the page. Examples are synthesized so you can try every tool right away.</p>
+      <p class="hint">Drop sounds or videos (WAV, AIFF, FLAC, MP3, OGG, MP4, MOV, WebM) anywhere on the page. Examples are synthesized so you can try every tool right away.</p>
       <ul id="lib-list" class="lib-list"></ul>
     </div>
 
@@ -339,6 +339,31 @@
   <p class="credits">SFX Workbench <span id="app-version"></span> · © 2026 Daniel Sandner · Apache License 2.0 · <a href="https://github.com/eigensoundlab/SFXWorkbench" target="_blank" rel="noopener">Source on GitHub</a> · Optional analysis by <a href="https://github.com/eigensoundlab/playhead" target="_blank" rel="noopener">Playhead</a> <span id="ph-version"></span> · More sound experiments at <a href="https://eigensound.com" target="_blank" rel="noopener">eigensound.com</a></p>
 </footer>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="vid-dlg" class="vid-dlg" aria-labelledby="vid-title">
+  <div class="vid-head">
+    <h2 id="vid-title">Sound from video</h2>
+    <span id="vid-info" class="hint"></span>
+    <button class="icon-btn" id="vid-close" type="button" aria-label="Close without importing" title="Close without importing">×</button>
+  </div>
+  <video id="vid-el" class="vid-el" playsinline preload="auto" aria-label="The video"></video>
+  <p id="vid-nopic" class="hint" hidden>This browser cannot show the picture of this video. You can still play its sound and pick from it.</p>
+  <canvas id="vid-wave" class="wave vid-wave" aria-label="The video's sound. Drag to select a part, click to move the playhead."></canvas>
+  <div class="pane-bar">
+    <button class="btn" id="vid-play" type="button" title="Space">▶ Play / pause</button>
+    <button class="btn" id="vid-in" type="button" title="I">Set in</button>
+    <button class="btn" id="vid-out" type="button" title="O">Set out</button>
+    <button class="btn" id="vid-add-take" type="button" title="T">Add as take</button>
+    <span id="vid-sel" class="sel-info"></span>
+  </div>
+  <ul id="vid-takes" class="sl-list" aria-label="Takes"></ul>
+  <p class="hint">Drag on the waveform, or press I and O while the video plays, then add takes. Space plays and pauses. Meant for your own recordings and captures: the sound of films and other people's games is usually copyrighted.</p>
+  <div class="pane-bar vid-actions">
+    <button class="btn primary" id="vid-import-takes" type="button">Import takes</button>
+    <button class="btn" id="vid-import-sel" type="button">Import selection</button>
+    <button class="btn" id="vid-import-all" type="button">Import the whole sound</button>
+    <button class="btn" id="vid-cancel" type="button">Cancel</button>
+  </div>
+</dialog>
 <script type="module" src="src/main.js"></script>
 </body>
 </html>

@@ -22,6 +22,7 @@ import { rollGenQuiet, initGenerate, drawModes, syncGenPlayhead, showGen } from 
 import { updateSliceInfo, initSlice } from './app/panels/slice.js';
 import { initRecorder, recorderBusy, toggleRecord } from './app/recorder.js';
 import { initFolders } from './app/folders.js';
+import { initVideoImport, videoImportOpen } from './app/videoimport.js';
 import { initKurator } from './app/kurator.js';
 import { initInbox } from './app/inbox.js';
 import { initAccents, refreshAccents, drawAcc } from './app/panels/accents.js';
@@ -45,6 +46,7 @@ function setTab(id) {
 
 function initShortcuts() {
   document.addEventListener('keydown', e => {
+    if (videoImportOpen()) return; // the video import dialog has its own keys
     const t = e.target, typing = t.matches && t.matches('input[type="text"], textarea, select');
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); undo(); return; }
     if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -125,7 +127,7 @@ function initPlayhead() {
 function boot() {
   $('#app-version').textContent = VERSION;
   loadExamples();
-  initDeck(); initLibrary(); initRail(); initRecorder(); initFolders(); initAccents(); initEffects(); initVariations(); initCombine(); initGenerate(); initSlice();
+  initDeck(); initLibrary(); initRail(); initRecorder(); initFolders(); initVideoImport(); initAccents(); initEffects(); initVariations(); initCombine(); initGenerate(); initSlice();
   initShortcuts(); initRedraw();
   for (const t of TABS) $('#tab-' + t).onclick = () => setTab(t);
   $('#env-note').textContent = inViewer()
