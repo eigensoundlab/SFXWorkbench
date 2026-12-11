@@ -10,6 +10,11 @@ authors:
 repository-code: "https://github.com/eigensoundlab/SFXWorkbench"
 url: "https://eigensoundlab.github.io/SFXWorkbench/"
 license: Apache-2.0
+doi: 10.5281/zenodo.25106102
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25106102
+    description: "All versions (concept DOI). Each release also has a DOI of its own on Zenodo."
 version: 0.12.0
 date-released: 2026-12-11
 keywords:

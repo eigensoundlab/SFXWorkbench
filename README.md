@@ -1,5 +1,7 @@
 # SFX Workbench
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25106102.svg)](https://doi.org/10.5281/zenodo.25106102)
+
 A fast, browser-based workbench for game sound effects. Record, cut, reverse, re-pitch, stretch, generate, vary, morph,
 slice and loop sounds, then save WAV files at the source's sample rate and bit depth. Everything runs locally in your browser;
 no audio is uploaded.
@@ -141,6 +143,8 @@ E-AC-3, DTS and TrueHD do not (export the sound as WAV or the video with AAC fir
 
 Licensed under the [Apache License 2.0](LICENSE). Copyright 2026 Daniel Sandner
 ([ORCID 0000-0002-1041-814X](https://orcid.org/0000-0002-1041-814X)).
-If you use SFX Workbench in research or teaching, please cite it using [CITATION.cff](CITATION.cff).
-The optional analysis is Playhead ([source](https://github.com/eigensoundlab/playhead), Apache-2.0,
-[DOI 10.5281/zenodo.23932625](https://doi.org/10.5281/zenodo.23932625)), included as `src/vendor/playhead-core.mjs`.
+If you use SFX Workbench in research or teaching, please cite it with the DOI
+[10.5281/zenodo.25106102](https://doi.org/10.5281/zenodo.25106102), which stands for all versions (each release also
+has a DOI of its own on Zenodo), or using [CITATION.cff](CITATION.cff). The optional analysis is Playhead
+([source](https://github.com/eigensoundlab/playhead), Apache-2.0, [DOI
+10.5281/zenodo.23932625](https://doi.org/10.5281/zenodo.23932625)), included as `src/vendor/playhead-core.mjs`.

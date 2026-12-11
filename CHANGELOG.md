@@ -8,6 +8,7 @@ All notable changes to this project are listed here. The format follows
 ### Added
 - Each published GitHub release gets the offline file `sfx-workbench.html` attached, built and checked from the
   release's tag (`.github/workflows/release.yml`). For a release made before this workflow, run it by hand with the tag.
+- DOI for all versions, 10.5281/zenodo.25106102, in `CITATION.cff` and the README (badge and citation).
 
 ## [0.12.0] - 2026-12-11
 

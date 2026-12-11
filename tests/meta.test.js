@@ -37,3 +37,11 @@ test('the release workflow attaches the file the build writes', () => {
   assert.ok(wf.includes(`gh release upload "$TAG" ${built} `), `release.yml uploads ${built}`);
   assert.ok(wf.includes('npm run check'), 'the file is checked before it is attached');
 });
+
+test('the DOI for all versions agrees in CITATION.cff and the README', () => {
+  const doi = cff.match(/^doi:\s*(\S+)/m)[1];
+  assert.match(doi, /^10\.5281\/zenodo\.\d+$/);
+  assert.match(cff, new RegExp(`value: ${doi.replace(/\./g, '\\.')}`));
+  assert.ok(read('README.md').includes(`https://doi.org/${doi})`), 'README links the DOI');
+  assert.ok(!('doi' in zenodo), 'Zenodo assigns the DOI itself');
+});
