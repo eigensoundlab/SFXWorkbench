@@ -66,6 +66,13 @@ evaluated, only after `boot()`.
 
 ## Inputs: recorder and folders
 
+- Import: WAV and AIFF are parsed by `src/io/wav.js` (exact samples, bit depth, metadata). Everything else goes to the
+  browser's decoder in `decodeFile()` (`src/app/files.js`) at the sample rate `probeMedia()` (`src/io/probe.js`) reads
+  from the file's header, using an OfflineAudioContext at that rate. The probe also says whether a file is a video,
+  how many sound tracks it has and whether its codec can be decoded at all, so failures get a reason. Videos open the
+  video import dialog (`src/app/videoimport.js`), which plays the file in a `<video>` element above the decoded sound's
+  waveform and imports takes, a selection or the whole sound.
+
 - `src/app/recorder.js` opens the microphone with browser voice processing off (unless the user turns "Raw input"
   off), creates a dedicated AudioContext at the track's sample rate and captures float samples with an AudioWorklet
   (code loaded from a Blob URL so it works in the single-file build). States: off, idle (meter only), armed (waiting for
