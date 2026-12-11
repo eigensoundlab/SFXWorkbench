@@ -5,6 +5,10 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Each published GitHub release gets the offline file `sfx-workbench.html` attached, built and checked from the
+  release's tag (`.github/workflows/release.yml`). For a release made before this workflow, run it by hand with the tag.
+
 ## [0.12.0] - 2026-12-11
 
 ### Added
