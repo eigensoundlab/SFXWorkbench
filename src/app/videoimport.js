@@ -13,6 +13,10 @@ import { drawWave } from './draw.js';
 import { play, stop } from './audio.js';
 
 let V = null; // the open dialog's state
+let pictureHandler = null; // set by the Picture module through the host: "Work to picture"
+
+/** Show "Work to picture" in the dialog; fn(file, decoded) receives the video and its decoded sound. */
+export function setPictureHandler(fn) { pictureHandler = fn; }
 
 const base = name => name.replace(/\.[^.]+$/, '');
 const secs = n => fmtDur(n / V.dec.sr);
@@ -101,6 +105,7 @@ export function openVideoImport(file, dec) {
     $('#vid-title').textContent = file.name;
     $('#vid-info').textContent = `${fmtDur(D.len(dec.ch) / dec.sr)} s · ${khz(dec.sr)} kHz · ${chLabel(dec.ch.length)}${dec.codec ? ' · ' + dec.codec : ''}`;
     $('#vid-nopic').hidden = true; video.hidden = false;
+    $('#vid-picture').hidden = !pictureHandler;
     video.src = V.url;
     renderInfo();
     dlg.showModal();
@@ -147,6 +152,7 @@ export function initVideoImport() {
   $('#vid-import-sel').onclick = () => V && V.sel && importRanges([V.sel], 'the selection');
   $('#vid-import-all').onclick = () => V && importRanges([null], 'the whole sound');
   $('#vid-cancel').onclick = () => finish([]);
+  $('#vid-picture').onclick = () => { if (!V || !pictureHandler) return; const { file, dec } = V; finish([]); pictureHandler(file, dec); };
   $('#vid-close').onclick = () => finish([]);
   dlg.addEventListener('cancel', e => { e.preventDefault(); finish([]); }); // Esc
   dlg.addEventListener('keydown', e => {

@@ -11,7 +11,9 @@ src/config   data: effect specs, presets, tool and generator specs
    │
 src/app      UI: state, rendering, events, playback, files        ──uses──▶  src/dsp, src/io
    │
-src/main.js  boot and global wiring
+src/main.js  boot and global wiring; makes a tab for every module
+
+src/modules  larger tools in their own tab   ──uses──▶  src/app/host.js only (and src/dsp, src/io, src/config)
 
 src/vendor   copied-in builds (Playhead), used by src/app only
 ```
@@ -144,6 +146,30 @@ stretched, at the mix rate) with `phPartDoc`, as a sound effect at 100 curve col
 views, measures and search call Playhead's `combine`, `align`, `measureParts` and `arrange` on those documents: no
 audio is analysed again when a clip moves. Align hits and the low-end option are DSP (`layering.js`) and work with
 Playhead off.
+
+## Modules and the Picture tab
+
+A module (`src/modules/<name>/`) is a tool with its own tab that uses the app only through the host interface
+(`src/app/host.js`): the library (look up, add, select sounds), the Generate tab's engine and settings (`generator()`,
+`render()`, `vary()`), the playback context, file decoding and saving, and the DOM helpers. ESLint forbids modules
+from importing `src/app`, so a module could run in another page that provides the same host. `src/modules/index.js`
+lists them; `main.js` creates a tab and pane for each and gives it the keyboard first while its tab is open.
+
+The Picture module keeps its project in `model.js` (pure, tested) and its UI in `index.js`:
+
+- **Timeline:** one canvas for the ruler and markers, the guide row and one row per track, next to HTML track heads
+  (name, volume, mute, solo) of matching heights. A view window (`t0`, `t1` seconds) zooms and scrolls.
+- **Playback:** the guide and each track (its items mixed by `mixTrack()` at the guide's rate, cached by the items and
+  sound versions) play as buffer sources through gain nodes, so mute, solo and the Both / Guide / Design switch act
+  live. The muted video element starts with the audio and is moved back when it drifts more than 120 ms.
+- **Generate into the picture:** Hits at markers renders the current engine once per marker with a new seed (and
+  nudged settings); Fill selection renders a Texture as long as the range, or a Reaction whose drive is the picture's
+  motion (`motionCurve()` of 32x18 grey frames read at 15 per second from a second video element) or the guide's
+  level. Results go into the library under the scene's group.
+- **REAPER:** `reaperExport()` plans the .rpp (Picture track with the video and its audio off, Guide track, the tracks,
+  markers, the selection as a region) and the files; the UI writes them into a folder (File System Access) or a zip.
+  `reaperImport()` reads an .rpp with `readRpp()` (`src/io/rpp.js`), finds each file among the picked ones by path or
+  name, and `itemAudio()` cuts what each item plays (offset, length, reverse, fades).
 
 ## Saving
 
