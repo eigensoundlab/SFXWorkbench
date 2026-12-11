@@ -157,5 +157,6 @@ settings; call `scheduleRender()` after any change that affects it. Every edit t
   page's own shortcuts are off.
 - `src/version.js` holds the version shown in the footer; bump it together with `package.json` and `CITATION.cff`
   (`version`, `date-released`); a test checks. `.zenodo.json` has no version on purpose: Zenodo takes it from the
-  release tag. Releases are tagged `vX.Y.Z` on `main` after the release pull request is merged.
+  release tag. Releases are tagged `vX.Y.Z` on `main` after the release pull request is merged;
+  publishing the GitHub release attaches `sfx-workbench.html` (`.github/workflows/release.yml`).
 - The STFT uses 75% overlap with Hann analysis and synthesis windows and normalises by the summed window power.

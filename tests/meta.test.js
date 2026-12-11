@@ -29,3 +29,11 @@ test('Zenodo metadata is complete and leaves the version to the release tag', ()
   assert.equal(zenodo.title, cff.match(/^title:\s*"([^"]+)"/m)[1]);
   assert.equal(zenodo.version, undefined);
 });
+
+test('the release workflow attaches the file the build writes', () => {
+  const wf = read('.github/workflows/release.yml');
+  const built = read('scripts/build.mjs').match(/join\(root, '(dist\/[^']+\.html)'\)/)[1];
+  assert.match(wf, /types: \[published\]/);
+  assert.ok(wf.includes(`gh release upload "$TAG" ${built} `), `release.yml uploads ${built}`);
+  assert.ok(wf.includes('npm run check'), 'the file is checked before it is attached');
+});
