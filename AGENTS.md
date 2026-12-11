@@ -155,5 +155,7 @@ settings; call `scheduleRender()` after any change that affects it. Every edit t
   OfflineAudioContext at the rate `probeMedia()` reads from the header, so nothing is resampled; the playback context
   would resample to the device's rate. Videos then open `src/app/videoimport.js` (a `<dialog>`); while it is open the
   page's own shortcuts are off.
-- `src/version.js` holds the version shown in the footer; bump it together with `package.json` (a test checks).
+- `src/version.js` holds the version shown in the footer; bump it together with `package.json` and `CITATION.cff`
+  (`version`, `date-released`); a test checks. `.zenodo.json` has no version on purpose: Zenodo takes it from the
+  release tag. Releases are tagged `vX.Y.Z` on `main` after the release pull request is merged.
 - The STFT uses 75% overlap with Hann analysis and synthesis windows and normalises by the summed window power.

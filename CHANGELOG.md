@@ -8,6 +8,8 @@ All notable changes to this project are listed here. The format follows
 ## [0.12.0] - 2026-12-11
 
 ### Added
+- Zenodo metadata (`.zenodo.json`): creator with ORCID, licence, keywords and description for the archived releases.
+  A test keeps it, `CITATION.cff`, `package.json` and the README consistent.
 - **Sound from video:** MP4, MOV, M4V, WebM and MKV files can be imported like sounds (file picker, drag and drop,
   Folders view). A dialog plays the video above the waveform of its sound: drag to select, or press I and O while it
   plays, add selections as takes (T), and import the takes, the selection or the whole sound. Space plays and pauses,
