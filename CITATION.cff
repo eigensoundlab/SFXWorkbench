@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it using these metadata."
 title: "SFX Workbench"
-abstract: "Browser-based tool for designing game sound effects: recording, import of sound from video, editing, time-stretching, pitch shifting, physically based and procedural generation, variations, morphing, take slicing, seamless loops and loudness finishing, with WAV output at source quality."
+abstract: "Browser-based tool for designing game sound effects: recording, import of sound from video, sound to picture with REAPER project export and import, editing, time-stretching, pitch shifting, physically based and procedural generation, variations, morphing, take slicing, seamless loops and loudness finishing, with WAV output at source quality."
 type: software
 authors:
   - family-names: Sandner
@@ -15,8 +15,8 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25106102
     description: "All versions (concept DOI). Each release also has a DOI of its own on Zenodo."
-version: 0.12.0
-date-released: 2026-12-11
+version: 0.13.0
+date-released: 2026-12-12
 keywords:
   - sound design
   - game audio
