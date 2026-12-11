@@ -30,7 +30,7 @@ index.html            markup only; loads css/style.css and src/main.js
 css/style.css         all styles; colors are theme tokens on :root (light + dark)
 src/main.js           entry: boot, tabs, keyboard shortcuts, theme redraw
 src/dsp/              pure DSP, no DOM; `index.js` is the public API (imported as `D`)
-src/io/               WAV and ZIP encoding/decoding, also pure
+src/io/               WAV and ZIP encoding/decoding, media header probe (probe.js), also pure
 src/config/           data that drives the UI: effects, presets, tool and generator specs
 src/vendor/           copied-in builds (Playhead analysis), used by src/app only; not linted, see its README
 src/app/              UI modules: state, deck, library, output, files, drawing, audio, recorder, folders, store
@@ -151,5 +151,9 @@ settings; call `scheduleRender()` after any change that affects it. Every edit t
   one. Keep them separate so recordings are never resampled.
 - `src/app/folders.js` wraps real directory handles and uploaded file trees behind one small node interface (`list()`).
   Directory handles are stored in IndexedDB via `src/app/store.js`, never in localStorage.
+- Compressed files and videos are decoded by the browser in `decodeFile()` (`src/app/files.js`) with an
+  OfflineAudioContext at the rate `probeMedia()` reads from the header, so nothing is resampled; the playback context
+  would resample to the device's rate. Videos then open `src/app/videoimport.js` (a `<dialog>`); while it is open the
+  page's own shortcuts are off.
 - `src/version.js` holds the version shown in the footer; bump it together with `package.json` (a test checks).
 - The STFT uses 75% overlap with Hann analysis and synthesis windows and normalises by the summed window power.

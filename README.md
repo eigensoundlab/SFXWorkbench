@@ -12,6 +12,8 @@ and open it in any modern browser.
 
 - **Record** from a microphone or interface: raw input, native sample rate, sound-activated start with pre-roll,
   automatic stop after silence so you can perform take after take.
+- **Sound from video:** import MP4, MOV, WebM or MKV, watch it and pick takes from its sound with the mouse or I/O
+  keys while it plays. Your phone's videos of a foley session or a capture of your game become sounds.
 - **Folders:** pin your sound library folders, browse and preview with the arrow keys, add with Enter. WAV, AIFF, FLAC,
   MP3, OGG and more.
 - **Kurator link:** in [Kurator](https://github.com/eigensoundlab/kurator) (a local asset manager), right-click sounds
@@ -132,6 +134,8 @@ Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 Everything works in current Chrome, Edge, Firefox and Safari. Pinned folders that persist between visits need the
 File System Access API (Chrome, Edge and other Chromium browsers); other browsers open a folder for the current visit.
 Recording needs a secure page (the GitHub Pages site, or `npm start` on localhost) and microphone permission.
+Sound from video uses the browser's decoders: AAC, Opus, Vorbis, MP3, FLAC and PCM work in current browsers; AC-3,
+E-AC-3, DTS and TrueHD do not (export the sound as WAV or the video with AAC first).
 
 ## License and citation
 

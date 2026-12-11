@@ -5,7 +5,18 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-11
+
 ### Added
+- **Sound from video:** MP4, MOV, M4V, WebM and MKV files can be imported like sounds (file picker, drag and drop,
+  Folders view). A dialog plays the video above the waveform of its sound: drag to select, or press I and O while it
+  plays, add selections as takes (T), and import the takes, the selection or the whole sound. Space plays and pauses,
+  Esc closes. Sound the browser cannot decode gets a plain reason: AC-3, E-AC-3, DTS and TrueHD (export WAV or AAC
+  instead), a video without a sound track, files over 2 GB. A video with several sound tracks is named in the message,
+  since the browser decodes only one.
+- `probeMedia()` (`src/io/probe.js`) reads the header of MP4/MOV, WebM/MKV, MP3, Ogg, FLAC and AAC files: container,
+  codec, sample rate, channels, sound and video tracks. Tested on real files made with ffmpeg
+  (`tests/fixtures/media`).
 - **Metadata stays with a sound:** WAV files keep their Broadcast WAV (bext), iXML, XMP and INFO chunks: the recording
   date and time, description, project, take, notes and keywords that field recorders, Ballistic Foley Lab and Kurator
   write. Everything made from a sound and saved (output, source, variations, takes, loops, layers, accents) carries its
@@ -35,6 +46,10 @@ All notable changes to this project are listed here. The format follows
   0.61 to 0.76, 0.73 to 0.82 and 0.70 to 0.82), with the punchy one set as the layer stack to take further; and
   Playhead's tools on the examples: the metal hit de-harshed and with reverb on its tails, the footsteps levelled, the
   gunshot's hits driven, the servo's tails widened. The sounds carry a "demo" tag. About 5 s to make.
+
+### Changed
+- Compressed sound (MP3, Ogg, FLAC, AAC, M4A and the sound of videos) is decoded at its own sample rate. It used to be
+  resampled to the playback device's rate, so a 44.1 kHz MP3 came in at 48 kHz on most computers.
 
 ## [0.11.0] - 2026-11-07
 
@@ -239,7 +254,14 @@ First public version.
 - WAV import/export keeping sample rate, channels and bit depth; zip for multi-file saves.
 - Single-file offline build, tests, CI and GitHub Pages deployment.
 
-[Unreleased]: https://github.com/eigensoundlab/SFXWorkbench/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/eigensoundlab/SFXWorkbench/compare/v0.12.0...HEAD
+[0.12.0]: https://github.com/eigensoundlab/SFXWorkbench/compare/v0.11.0...v0.12.0
+[0.11.0]: https://github.com/eigensoundlab/SFXWorkbench/compare/v0.10.0...v0.11.0
+[0.10.0]: https://github.com/eigensoundlab/SFXWorkbench/compare/v0.9.0...v0.10.0
+[0.9.0]: https://github.com/eigensoundlab/SFXWorkbench/compare/v0.8.0...v0.9.0
+[0.8.0]: https://github.com/eigensoundlab/SFXWorkbench/compare/v0.7.0...v0.8.0
+[0.7.0]: https://github.com/eigensoundlab/SFXWorkbench/compare/v0.6.0...v0.7.0
+[0.6.0]: https://github.com/eigensoundlab/SFXWorkbench/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/eigensoundlab/SFXWorkbench/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/eigensoundlab/SFXWorkbench/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/eigensoundlab/SFXWorkbench/compare/v0.2.0...v0.3.0
