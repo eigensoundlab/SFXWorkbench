@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it using these metadata."
 title: "SFX Workbench"
-abstract: "Browser-based tool for designing game sound effects: recording, editing, time-stretching, pitch shifting, physically based and procedural generation, variations, morphing, take slicing, seamless loops and loudness finishing, with WAV output at source quality."
+abstract: "Browser-based tool for designing game sound effects: recording, import of sound from video, editing, time-stretching, pitch shifting, physically based and procedural generation, variations, morphing, take slicing, seamless loops and loudness finishing, with WAV output at source quality."
 type: software
 authors:
   - family-names: Sandner
@@ -21,3 +21,4 @@ keywords:
   - physical modelling
   - procedural audio
   - audio analysis
+  - modal synthesis
