@@ -1,7 +1,7 @@
 {
   "title": "SFX Workbench",
   "upload_type": "software",
-  "description": "<p>SFX Workbench is a browser-based tool for designing game sound effects. It records, imports sound (also from video), edits, time-stretches and re-pitches; generates sounds with a synthesizer, physical models of impacts, modal resynthesis of recordings and procedural textures; builds variations, accents that follow a sound's structure, layered and morphed sounds, takes and seamless loops; and finishes them for games (loudness, channels, peak ceiling). WAV files keep their sample rate, bit depth and metadata. Everything runs locally in the browser; no audio is uploaded.</p><p>Web app: <a href=\"https://eigensoundlab.github.io/SFXWorkbench/\">https://eigensoundlab.github.io/SFXWorkbench/</a></p>",
+  "description": "<p>SFX Workbench is a browser-based tool for designing game sound effects. It records, imports sound (also from video), edits, time-stretches and re-pitches; generates sounds with a synthesizer, physical models of impacts, modal resynthesis of recordings and procedural textures; builds variations, accents that follow a sound's structure, layered and morphed sounds, takes and seamless loops; and finishes them for games (loudness, channels, peak ceiling). A Picture tab places and generates sounds to a video, with its own sound as a guide track, and saves and opens REAPER projects. WAV files keep their sample rate, bit depth and metadata. Everything runs locally in the browser; no audio is uploaded.</p><p>Web app: <a href=\"https://eigensoundlab.github.io/SFXWorkbench/\">https://eigensoundlab.github.io/SFXWorkbench/</a></p>",
   "creators": [
     { "name": "Sandner, Daniel", "orcid": "0000-0002-1041-814X" }
   ],
@@ -10,7 +10,7 @@
   "language": "eng",
   "keywords": [
     "sound design", "game audio", "foley", "digital signal processing", "web audio",
-    "physical modelling", "procedural audio", "audio analysis", "modal synthesis"
+    "physical modelling", "procedural audio", "audio analysis", "modal synthesis", "sound to picture"
   ],
   "related_identifiers": [
     { "identifier": "https://eigensoundlab.github.io/SFXWorkbench/", "relation": "isDocumentedBy", "resource_type": "software" }

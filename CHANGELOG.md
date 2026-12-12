@@ -5,7 +5,36 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-12
+
 ### Added
+- **Picture tab: sound to picture.** Open a video (or press Work to picture in the video import dialog) and it plays
+  above a timeline. Its own sound is the guide track, with volume, mute and solo, and a listening switch (Both,
+  Guide, Design; key G) to compare the design with the original at matching level. Below it go tracks of placed
+  sounds, each with volume, mute and solo; drag sounds along the timeline (they snap to markers, the playhead, the
+  selection and other sounds; Alt turns snapping off), nudge them with the arrow keys, set their level, remove them.
+  Press M while the picture plays to mark each hit, I and O to select a range. Ctrl+wheel zooms, Shift+wheel scrolls,
+  Ctrl+Z undoes. Playback follows the audio clock and keeps the picture in step.
+- **Generate into the picture,** with the Generate tab's current engine and settings: Hits at markers renders one
+  sound at every marker (in the selection, or all), each a slightly different take, on a new track. Fill selection
+  renders a Texture for the length of the selected range, or a Reaction that follows the picture's motion (how much
+  the image changes from frame to frame) or the guide sound's level over it. New take renders a placed sound again
+  with a new seed, in the same place. Generated sounds go into the library under one group per scene.
+- **REAPER projects.** Save for REAPER writes the scene as a REAPER project: the .rpp with a Picture track (the video,
+  its audio switched off), the Guide track at its volume, mute and solo, every track and sound in place with its level,
+  the markers, and the selection as a region named Selection. The video and every sound (as WAV in its own format,
+  nothing converted) sit next to the .rpp in one folder, so the paths read the same on Windows, macOS and Linux. In
+  Chrome and Edge the folder is written directly; elsewhere, or by choice, it comes as a zip with that folder inside.
+  The video can be left out (and is left out of zips over 1 GB); the toast then says where to copy it.
+- **Open REAPER projects:** pick the project's folder, its zip, or the .rpp with its files. Tracks, items (start
+  offset, length, reverse, fades and volume), markers, regions and the video come in; files are found by their path or
+  their name, so absolute paths from another computer work. What could not be kept is listed: missing files, changed
+  playback rates (played at normal rate), muted items, MIDI.
+- **Modules:** larger tools in their own tab that use the app only through a small host interface
+  (`src/app/host.js`), so they can later become apps of their own. The Picture tab is the first; ESLint keeps modules
+  from importing the app. See AGENTS.md, "Add a module".
+- `src/io/rpp.js` reads and writes REAPER project files (tested on a project shaped like REAPER's own output), and
+  `unzip()` in `src/io/zip.js` reads stored and deflated zips.
 - Each published GitHub release gets the offline file `sfx-workbench.html` attached, built and checked from the
   release's tag (`.github/workflows/release.yml`). For a release made before this workflow, run it by hand with the tag.
 - DOI for all versions, 10.5281/zenodo.25106102, in `CITATION.cff` and the README (badge and citation).
@@ -261,7 +290,8 @@ First public version.
 - WAV import/export keeping sample rate, channels and bit depth; zip for multi-file saves.
 - Single-file offline build, tests, CI and GitHub Pages deployment.
 
-[Unreleased]: https://github.com/eigensoundlab/SFXWorkbench/compare/v0.12.0...HEAD
+[Unreleased]: https://github.com/eigensoundlab/SFXWorkbench/compare/v0.13.0...HEAD
+[0.13.0]: https://github.com/eigensoundlab/SFXWorkbench/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/eigensoundlab/SFXWorkbench/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/eigensoundlab/SFXWorkbench/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/eigensoundlab/SFXWorkbench/compare/v0.9.0...v0.10.0

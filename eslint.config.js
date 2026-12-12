@@ -19,6 +19,13 @@ export default [
     },
   },
   {
+    // Modules talk to the app only through the host object they get in init() (src/app/host.js).
+    files: ['src/modules/**/*.js'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: [{ group: ['**/app/**', '**/vendor/**'], message: 'Modules use the app through the host interface (src/app/host.js), not by importing it.' }] }],
+    },
+  },
+  {
     files: ['scripts/**', 'tests/**'],
     languageOptions: { globals: { ...globals.node } },
   },

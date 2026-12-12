@@ -16,6 +16,12 @@ and open it in any modern browser.
   automatic stop after silence so you can perform take after take.
 - **Sound from video:** import MP4, MOV, WebM or MKV, watch it and pick takes from its sound with the mouse or I/O
   keys while it plays. Your phone's videos of a foley session or a capture of your game become sounds.
+- **Sound to picture:** the Picture tab plays a video above a timeline with its own sound as a guide track (volume,
+  mute, solo, and a Guide / Design switch for comparison) and tracks of sounds you place. Mark hits with M while it
+  plays and select ranges with I and O, then generate into the picture: a hit at every marker, each a different take,
+  or a texture filling a range, or a Reaction that follows the picture's motion.
+- **REAPER projects:** save the scene for REAPER, video and sounds included, as a folder (Chrome, Edge) or a zip, and
+  open the .rpp there. Open REAPER projects here too, from their folder or zip.
 - **Folders:** pin your sound library folders, browse and preview with the arrow keys, add with Enter. WAV, AIFF, FLAC,
   MP3, OGG and more.
 - **Kurator link:** in [Kurator](https://github.com/eigensoundlab/kurator) (a local asset manager), right-click sounds
@@ -103,6 +109,10 @@ is the analysis. Analysis runs in the page; a 2 s sound takes about half a secon
 | Delete / Backspace | Delete the selection |
 | Ctrl/Cmd+Z | Undo the last edit |
 
+In the Picture tab: Space plays and pauses the picture, M sets a marker at the playhead, I and O set the selection,
+G switches between both, the guide and the design, the arrow keys nudge the selected sound (Shift for 100 ms),
+Delete removes it, Home goes to the start and Ctrl/Cmd+Z undoes Picture edits.
+
 ## Development
 
 Requires Node.js 22 or newer.
@@ -138,6 +148,9 @@ File System Access API (Chrome, Edge and other Chromium browsers); other browser
 Recording needs a secure page (the GitHub Pages site, or `npm start` on localhost) and microphone permission.
 Sound from video uses the browser's decoders: AAC, Opus, Vorbis, MP3, FLAC and PCM work in current browsers; AC-3,
 E-AC-3, DTS and TrueHD do not (export the sound as WAV or the video with AAC first).
+The Picture tab shows what the browser can play (H.264 MP4 and WebM everywhere; others vary); a video whose picture
+cannot be shown still works with its sound. Save for REAPER writes a folder directly in Chrome and Edge and a zip in
+the other browsers.
 
 ## License and citation
 

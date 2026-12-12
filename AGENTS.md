@@ -35,6 +35,8 @@ src/config/           data that drives the UI: effects, presets, tool and genera
 src/vendor/           copied-in builds (Playhead analysis), used by src/app only; not linted, see its README
 src/app/              UI modules: state, deck, library, output, files, drawing, audio, recorder, folders, store
 src/app/panels/       one module per tab: effects, variations, combine, accents, generate, slice
+src/app/host.js       the host interface: all a module (src/modules) may use of the app
+src/modules/          larger tools in their own tab (index.js lists them); picture/: sound to picture, REAPER
 tests/                node:test suites, including config consistency checks
 scripts/              build (esbuild) and dev server
 docs/                 architecture, DSP notes, roadmap
@@ -43,7 +45,8 @@ docs/                 architecture, DSP notes, roadmap
 ## Rules that keep the project healthy
 
 1. **DSP stays pure.** `src/dsp` and `src/io` must not import from `src/app` or `src/config`, touch the DOM, or use Web Audio.
-   They take and return plain arrays so they run in Node tests. ESLint enforces the import boundary.
+   They take and return plain arrays so they run in Node tests. ESLint enforces the import boundary. Modules in
+   `src/modules` use the app only through the host object they get (`src/app/host.js`); ESLint enforces that too.
 2. **Audio format.** Audio is `Channels` = `Float32Array[]` (one array per channel, equal lengths) plus a sample rate.
    Functions return new arrays and never mutate their input. See `src/dsp/types.js`.
 3. **Quality is the product.** Never change a sound's sample rate, channel count or bit depth unless the user chose it
@@ -131,6 +134,24 @@ Playhead's `combine`, `align`, `measureParts` and `arrange` on per-layer documen
 Add the processor to `MORPH` in `src/dsp/morph.js` (`(A, B, sr, params) => channels`; A and B already share rate and
 channel count), and a matching entry with `desc` and `params` in `MIX` in `src/config/tools.js`.
 
+**Add a module**
+A module is a tool in its own tab that could later become an app of its own. Write `src/modules/<name>/index.js`
+exporting `{ id, name, title?, init(host, pane), show?(), hide?(), keydown?(event) -> handled, redraw?() }` and list it
+in `MODULES` (`src/modules/index.js`); main.js makes its tab and pane. Use the app only through `host`
+(`src/app/host.js`: library, generators, playback context, files, `h`/`toast`); when a module needs more, add a small
+member to the host rather than importing `src/app`. Keep the logic in a pure `model.js` next to it with tests.
+
+**Picture module (sound to picture, REAPER)**
+`src/modules/picture/model.js` is the pure part: the project (`video`, `guide` = the video's sound with `gain`,
+`mute`, `solo`, `tracks` of `items` `{ snd, pos, gain, gen }`, `markers`, `sel`, `listen`), `audible()`, `mixTrack()`,
+`motionCurve()`, undo snapshots, and `reaperExport()` / `reaperImport()` on top of `src/io/rpp.js`. Times are seconds,
+gains dB, sounds library ids. `index.js` is the UI: playback plays the guide and each track from its own buffer
+through its own gain node (mute, solo and the listening switch change gains live), starting the picture with the
+audio and correcting it when it drifts. An item's `gen` (`{ engine, type, params }`) is how New take renders it again.
+REAPER export puts every file next to the .rpp (no subfolders, so paths work on every system); a track named Guide
+comes back as the guide, a region named Selection as the selection. Field meanings in `src/io/rpp.js` follow the
+ReaTeam State Chunk Definitions.
+
 **Add a finishing option**
 Extend `S.fin` in `src/app/state.js`, the control in `index.html` (Finishing row), its handler in `initDeck`
 (`src/app/deck.js`) and the step in `finish()` (`src/app/finish.js`). Finishing is part of the output cache key.
@@ -159,4 +180,6 @@ settings; call `scheduleRender()` after any change that affects it. Every edit t
   (`version`, `date-released`); a test checks. `.zenodo.json` has no version on purpose: Zenodo takes it from the
   release tag. Releases are tagged `vX.Y.Z` on `main` after the release pull request is merged;
   publishing the GitHub release attaches `sfx-workbench.html` (`.github/workflows/release.yml`).
+- The Picture tab plays its own Web Audio graph (one buffer source and gain node per track) instead of `play()` in
+  `src/app/audio.js`, which plays one sound at a time; it stops the page's playback first. The video element is muted.
 - The STFT uses 75% overlap with Hann analysis and synthesis windows and normalises by the summed window power.

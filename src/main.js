@@ -29,10 +29,16 @@ import { initAccents, refreshAccents, drawAcc } from './app/panels/accents.js';
 import { PH, setPlayhead } from './app/playhead.js';
 import { initLookBar } from './app/lookbar.js';
 import { initPhTools, renderPhTools } from './app/panels/phtools.js';
+import { host, bindHost } from './app/host.js';
+import { MODULES } from './modules/index.js';
 
 const TABS = ['fx', 'var', 'mix', 'acc', 'gen', 'sl'];
 
+const moduleOf = id => MODULES.find(m => m.id === id);
+
 function setTab(id) {
+  const was = moduleOf(S.tab);
+  if (was && S.tab !== id && was.hide) was.hide();
   S.tab = id;
   for (const t of TABS) {
     $('#tab-' + t).setAttribute('aria-selected', t === id ? 'true' : 'false');
@@ -41,12 +47,36 @@ function setTab(id) {
   if (id === 'gen') { if (!S.gOut) rollGenQuiet(); else { drawGen(); showGen(); } }
   if (id === 'acc') refreshAccents();
   if (id === 'mix') drawLayers();
+  const mod = moduleOf(id);
+  if (mod && mod.show) mod.show();
   drawSrc();
+}
+
+/** A tab and a pane for every module (src/modules/index.js), after the built-in ones. */
+function mountModules() {
+  const tabs = $('.tabs'), last = $('#pane-sl');
+  let after = last;
+  for (const m of MODULES) {
+    const tab = document.createElement('button');
+    Object.assign(tab, { className: 'tab', type: 'button', id: 'tab-' + m.id, textContent: m.name });
+    tab.setAttribute('role', 'tab'); tab.setAttribute('aria-selected', 'false'); tab.setAttribute('aria-controls', 'pane-' + m.id);
+    if (m.title) tab.title = m.title;
+    tabs.append(tab);
+    const pane = document.createElement('section');
+    Object.assign(pane, { className: 'pane module-pane', id: 'pane-' + m.id, hidden: true });
+    pane.setAttribute('role', 'tabpanel'); pane.setAttribute('aria-labelledby', 'tab-' + m.id);
+    after.after(pane); after = pane;
+    TABS.push(m.id);
+    m.init(host, pane);
+  }
+  bindHost({ setTab });
 }
 
 function initShortcuts() {
   document.addEventListener('keydown', e => {
     if (videoImportOpen()) return; // the video import dialog has its own keys
+    const mod = moduleOf(S.tab);
+    if (mod && mod.keydown && mod.keydown(e)) return; // a module's tab handles its own keys first
     const t = e.target, typing = t.matches && t.matches('input[type="text"], textarea, select');
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); undo(); return; }
     if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -67,7 +97,8 @@ function initShortcuts() {
 }
 
 function initRedraw() {
-  const redraw = () => { for (const id of ['#wave-src', '#wave-out', '#wave-gen', '#wave-acc']) $(id)._c = null; drawSrc(); drawOut(); drawGen(); drawAcc(); drawModes(); drawLayers(); };
+  const redrawModules = () => { for (const m of MODULES) if (m.redraw) m.redraw(); };
+  const redraw = () => { for (const id of ['#wave-src', '#wave-out', '#wave-gen', '#wave-acc']) $(id)._c = null; drawSrc(); drawOut(); drawGen(); drawAcc(); drawModes(); drawLayers(); redrawModules(); };
   new ResizeObserver(() => { drawSrc(); drawOut(); drawGen(); drawAcc(); drawModes(); drawLayers(); }).observe($('#wave-src'));
   try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redraw); } catch (e) { /* older browsers */ }
   new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] });
@@ -128,6 +159,7 @@ function boot() {
   $('#app-version').textContent = VERSION;
   loadExamples();
   initDeck(); initLibrary(); initRail(); initRecorder(); initFolders(); initVideoImport(); initAccents(); initEffects(); initVariations(); initCombine(); initGenerate(); initSlice();
+  mountModules();
   initShortcuts(); initRedraw();
   for (const t of TABS) $('#tab-' + t).onclick = () => setTab(t);
   $('#env-note').textContent = inViewer()

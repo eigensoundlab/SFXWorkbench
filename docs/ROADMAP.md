@@ -14,6 +14,14 @@ Ideas ranked roughly by value for game sound work. Open an issue before starting
 - **WAV metadata:** keep and write `smpl` loop points and `cue` markers, so loops built here loop in engines and samplers
   without extra setup.
 
+## Picture and layout
+
+- Picture, next steps: trim and fade handles on placed sounds; hits whose level follows the picture's motion at each
+  marker; markers found from the picture (cuts, sudden motion) and from the guide's transients; item playback rate and
+  pitch; REAPER regions kept as regions; Nuendo / Pro Tools exchange (AAF or OTIO) if there is demand.
+- Layout options for big screens: the deck and a module side by side, wider timelines, a layout switch that is
+  remembered. Modules make it easier, since a module's pane can sit beside the deck instead of in a tab.
+
 ## Sound design
 
 - Layer stack, next steps: trim and fade handles on clips and zoom; share the band each layer owns (a dynamic EQ that
